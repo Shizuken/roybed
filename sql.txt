@@ -1,0 +1,50 @@
+drop table if exists game;
+drop table if EXISTS platform;
+drop table if exists developer;
+drop table if exists category;
+
+create table if not exists platform (
+    id_platform INT PRIMARY KEY,
+    name_platform VARCHAR(255)
+);
+
+create table if not exists developer (
+    id_developer INT PRIMARY KEY,
+    name_developer VARCHAR(255)
+);
+
+create table if not exists category (
+    id_category INT PRIMARY KEY,
+    name_category VARCHAR(255)
+);
+
+create table if not exists game (
+    id_game INT AUTO_INCREMENT PRIMARY KEY ,
+    name_game VARCHAR(255),
+    price INT,
+    id_platform INT,
+    id_developer INT,
+    id_category INT,
+    image LONGBLOB,
+
+    FOREIGN KEY (id_platform) REFERENCES platform(id_platform),
+    FOREIGN KEY (id_developer) REFERENCES developer(id_developer),
+    FOREIGN KEY (id_category) REFERENCES category(id_category)
+);
+
+-- PLATFORM
+INSERT INTO platform VALUES (1, 'PC');
+INSERT INTO platform VALUES (2, 'PlayStation');
+INSERT INTO platform VALUES (3, 'Xbox');
+
+-- DEVELOPER
+INSERT INTO developer VALUES (1, 'Ubisoft');
+INSERT INTO developer VALUES (2, 'EA');
+INSERT INTO developer VALUES (3, 'Nintendo');
+
+-- CATEGORY
+INSERT INTO category VALUES (1, 'Action');
+INSERT INTO category VALUES (2, 'Adventure');
+INSERT INTO category VALUES (3, 'RPG');
+INSERT INTO category VALUES (4, 'FPS');
+
